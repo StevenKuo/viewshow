@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>京站威秀 第10廳 座位視角模擬</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="layout">
+    <section class="viewer">
+      <div id="canvas-wrap"></div>
+      <div class="hud">
+        <div class="hud-seat" id="hud-seat">—</div>
+        <div class="hud-sub" id="hud-sub"></div>
+      </div>
+      <div class="viewer-tools">
+        <button id="btn-reset-view" title="視線回到銀幕中心">回正視角</button>
+        <button id="btn-overview" title="切換俯瞰整個影廳">俯瞰影廳</button>
+        <label class="chk"><input type="checkbox" id="chk-audience" checked> 顯示前方觀眾</label>
+        <label class="file-btn">換銀幕圖片<input type="file" id="file-screen" accept="image/*"></label>
+      </div>
+      <div class="viewer-hint">拖曳畫面可轉頭看四周，滾輪調整視野，方向鍵可換座位</div>
+    </section>
+
+    <aside class="panel">
+      <header class="panel-head">
+        <h1>京站威秀 第10廳</h1>
+        <p>座位視角模擬 · 222 席 · A–K 排</p>
+      </header>
+
+      <div class="card">
+        <div class="card-title">
+          <span>選擇座位</span>
+          <label class="chk small"><input type="checkbox" id="chk-heat"> 依視角上色</label>
+        </div>
+        <div class="screen-bar">銀幕位置</div>
+        <div id="seatmap" class="seatmap"></div>
+        <div id="heat-legend" class="heat-legend hidden">
+          <span><i style="background:#8aa0b8"></i>&lt;30° 偏小</span>
+          <span><i style="background:#6cc08b"></i>30–36°</span>
+          <span><i style="background:#2e9e5b"></i>36–45° THX 推薦</span>
+          <span><i style="background:#e3a33b"></i>45–60° 沉浸</span>
+          <span><i style="background:#d9534f"></i>&gt;60° 過近</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>這個座位的數據</span></div>
+        <dl id="stats" class="stats"></dl>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>影廳尺寸（可調整）</span>
+          <button id="btn-defaults" class="link-btn">重設預設值</button>
+        </div>
+        <p class="note">除了排距（PTT 說法 120 cm）外，其餘皆為推估值。到現場量到實際數字後，可在這裡改，或直接改 <code>js/config.js</code>。</p>
+        <div id="params" class="params"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="lib/three.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
